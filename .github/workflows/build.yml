@@ -1,0 +1,246 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '8.7'}
+      - name: Create project
+        run: |
+          mkdir -p .
+          cat > settings.gradle <<'END_OF_FILE'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          include ':app'
+          END_OF_FILE
+          mkdir -p app
+          cat > app/build.gradle <<'END_OF_FILE'
+          plugins { id 'com.android.application' version '8.5.2' }
+          android {
+            namespace 'app.nitzotz'
+            compileSdk 34
+            defaultConfig { applicationId 'app.nitzotz'; minSdk 26; targetSdk 34; versionCode 1; versionName '1.0' }
+          }
+          END_OF_FILE
+          mkdir -p app/src/main
+          cat > app/src/main/AndroidManifest.xml <<'END_OF_FILE'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+            <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+            <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+            <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+            <application android:label="ניצוץ" android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+              <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:configChanges="orientation|screenSize|uiMode">
+                <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+              </activity>
+              <service android:name=".UnlockService" android:exported="false" android:foregroundServiceType="specialUse">
+                <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Show a fact when the user unlocks the device"/>
+              </service>
+              <receiver android:name=".BootReceiver" android:exported="false">
+                <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/></intent-filter>
+              </receiver>
+            </application>
+          </manifest>
+          END_OF_FILE
+          mkdir -p app/src/main/java/app/nitzotz
+          cat > app/src/main/java/app/nitzotz/MainActivity.java <<'END_OF_FILE'
+          package app.nitzotz;
+          import android.app.Activity;
+          import android.content.Intent;
+          import android.net.Uri;
+          import android.provider.Settings;
+          import android.webkit.JavascriptInterface;
+          import android.os.Bundle;
+          import android.webkit.WebView;
+          public class MainActivity extends Activity {
+            WebView w;
+            protected void onCreate(Bundle b) {
+              super.onCreate(b);
+              w = new WebView(this);
+              w.getSettings().setJavaScriptEnabled(true);
+              w.getSettings().setDomStorageEnabled(true);
+              w.addJavascriptInterface(new Bridge(), "Android");
+              setContentView(w);
+              w.loadUrl("file:///android_asset/index.html" + (getIntent().getBooleanExtra("unlock", false) ? "#unlock" : ""));
+              if (getSharedPreferences("n", 0).getBoolean("unlock", false)) startForegroundService(new Intent(this, UnlockService.class));
+            }
+            protected void onNewIntent(Intent i) {
+              super.onNewIntent(i);
+              if (i.getBooleanExtra("unlock", false)) w.evaluateJavascript("splash()", null);
+            }
+            protected void onResume() {
+              super.onResume();
+              w.evaluateJavascript("window.resumed&&resumed()", null);
+            }
+            class Bridge {
+              @JavascriptInterface public boolean allowed() { return Settings.canDrawOverlays(MainActivity.this); }
+              @JavascriptInterface public void permit() {
+                startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName())));
+              }
+              @JavascriptInterface public void setUnlock(boolean on) {
+                getSharedPreferences("n", 0).edit().putBoolean("unlock", on).apply();
+                Intent s = new Intent(MainActivity.this, UnlockService.class);
+                if (on) startForegroundService(s); else stopService(s);
+              }
+              @JavascriptInterface public void close() { finish(); }
+            }
+            public void onBackPressed() {
+              w.evaluateJavascript("back()", r -> { if (!"true".equals(r)) finish(); });
+            }
+          }
+          END_OF_FILE
+          mkdir -p app/src/main/java/app/nitzotz
+          cat > app/src/main/java/app/nitzotz/UnlockService.java <<'END_OF_FILE'
+          package app.nitzotz;
+          import android.app.*;
+          import android.content.*;
+          import android.os.IBinder;
+          import android.provider.Settings;
+          public class UnlockService extends Service {
+            final BroadcastReceiver r = new BroadcastReceiver() {
+              public void onReceive(Context c, Intent i) {
+                if (Settings.canDrawOverlays(c)) c.startActivity(new Intent(c, MainActivity.class)
+                  .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra("unlock", true));
+              }
+            };
+            public void onCreate() {
+              getSystemService(NotificationManager.class).createNotificationChannel(
+                new NotificationChannel("u", "ניצוץ", NotificationManager.IMPORTANCE_MIN));
+              startForeground(1, new Notification.Builder(this, "u").setContentTitle("ניצוץ מוכן לפתיחה הבאה")
+                .setSmallIcon(android.R.drawable.star_on).build());
+              registerReceiver(r, new IntentFilter(Intent.ACTION_USER_PRESENT));
+            }
+            public int onStartCommand(Intent i, int f, int id) { return START_STICKY; }
+            public void onDestroy() { unregisterReceiver(r); }
+            public IBinder onBind(Intent i) { return null; }
+          }
+          END_OF_FILE
+          mkdir -p app/src/main/java/app/nitzotz
+          cat > app/src/main/java/app/nitzotz/BootReceiver.java <<'END_OF_FILE'
+          package app.nitzotz;
+          import android.content.*;
+          public class BootReceiver extends BroadcastReceiver {
+            public void onReceive(Context c, Intent i) {
+              if (c.getSharedPreferences("n", 0).getBoolean("unlock", false))
+                c.startForegroundService(new Intent(c, UnlockService.class));
+            }
+          }
+          END_OF_FILE
+          mkdir -p content
+          cat > content/00.txt <<'END_OF_FILE'
+          h|0|הר מעשה ידי אדם|הפירמידה הגדולה בגיזה|הפירמידה הגדולה התנשאה לגובה של כ־146 מטר. חופריה מצאו בסמוך כפר פועלים עם מאפיות, שהזינו אלפי עובדים.|הפירמידה הגדולה הייתה המבנה הגבוה בעולם במשך אלפי שנים.|בוני הפירמידות קיבלו לחם ובירה כחלק משכרם.
+          h|0|הבטון שמרפא את עצמו|סוד הבנייה הרומית|בבטון הרומי נותרו גושי סיד קטנים. כשנוצר סדק וחודרים אליו מים, הסיד מתמוסס ושוקע מחדש וסוגר אותו.|בטון רומי מסוגל לאטום בעצמו סדקים קטנים.|כיפת הפנתיאון ברומא עומדת כמעט אלפיים שנה בלי ברזל.
+          h|0|שביתת נשק לספורט|המשחקים באולימפיה|המשחקים הקדומים מתועדים משנת 776 לפני הספירה. לקראתם הוכרזה הפוגה, כדי שהמתחרים והצופים יגיעו בבטחה.|המנצח באולימפיה העתיקה קיבל זר עלי זית ולא מדליה.|המשחקים באולימפיה נערכו אחת לארבע שנים.
+          h|1|בלי קרניים|מה באמת חבשו הוויקינגים|אין ממצא המעיד על קסדות קרניים בקרב. הדימוי התפשט במאה ה־19, בין השאר בזכות תלבושות אופרה.|לוויקינגים לא היו קסדות עם קרניים.|תלבושות אופרה עזרו לקבע את דמות הוויקינג בעל הקרניים.
+          h|1|המסע של הנייר|מסין אל העולם|ייצור הנייר משויך לסיני צאי לון, בשנת 105. במשך מאות שנים עבר הידע מערבה, דרך סמרקנד ובגדד.|הנייר נולד בסין והגיע לאירופה רק כעבור מאות רבות.|לפני הנייר כתבו על קלף, על פפירוס ואף על במבוק.
+          h|2|המגדל הזמני|אייפל כמעט פורק|מגדל אייפל נבנה לתערוכה של 1889 ותוכנן לעמוד עשרים שנה. שימושו כאנטנת רדיו עזר להציל אותו.|מגדל אייפל היה אמור להיות מפורק.|בקיץ מגדל אייפל גבוה בכמה סנטימטרים, כי הברזל מתפשט.
+          g|0|האגם העמוק בתבל|ימת באיקל בסיביר|עומקה של באיקל יותר מ־1,600 מטר. היא מחזיקה כחמישית מהמים המתוקים העיליים שאינם קפואים בעולם.|אגם אחד בסיביר מחזיק כחמישית מהמים המתוקים העיליים הנוזלים.|ימת באיקל עמוקה יותר מקילומטר וחצי.
+          g|0|גבוה יותר מאוורסט|ההר שמתחיל בים|מאונה קיאה בהוואי מתנשא כ־4,200 מטר מעל הים, אך בסיסו בקרקעית. מהבסיס לפסגה הוא עובר עשרה קילומטרים.|מהבסיס עד הפסגה, מאונה קיאה גבוה מהאוורסט.|רוב גובהו של מאונה קיאה מסתתר מתחת למים.
+          g|0|מדבר של קרח|אנטארקטיקה היבשה|מדבר נקבע לפי מיעוט המשקעים ולא לפי החום. לכן אנטארקטיקה היא המדבר הגדול בעולם.|המדבר הגדול בעולם קפוא.|באנטארקטיקה אגור רוב הקרח שעל פני כדור הארץ.
+          g|0|עיר על שתי יבשות|איסטנבול והבוספורוס|מצר הבוספורוס חוצה את איסטנבול. צידה האחד באירופה והאחר באסיה, וגשרים ומנהרות מחברים ביניהן.|באיסטנבול אפשר לנסוע מאירופה לאסיה בתוך דקות.|איסטנבול נקראה בעבר קונסטנטינופול.
+          t|0|סדר המקשים|מורשת מכונת הכתיבה|פריסת QWERTY עוצבה בשנות ה־70 של המאה ה־19 למכונות כתיבה. ההרגל ניצח, והיא עברה למחשבים ולטלפונים.|סדר המקשים בטלפון שלכם נקבע במאה ה־19.|בשורה העליונה במקלדת האנגלית אפשר להקליד את המילה typewriter.
+          t|0|שיחה מהמדרכה|הטלפון הנייד הראשון|בשנת 1973 התקשר מרטין קופר מרחוב בניו יורק, ממכשיר ששקל כקילוגרם, אל מתחרה מחברה אחרת.|הטלפון הנייד הראשון שקל כקילוגרם.|השיחה הניידת הראשונה הייתה אל חברה מתחרה.
+          s|0|יום ארוך משנה|הקצב המוזר של נוגה|נוגה מסתובב סביב צירו לאט מאוד: 243 ימי ארץ. את הקפת השמש הוא משלים ב־225 ימים.|בנוגה סיבוב אחד סביב הציר ארוך משנה שלמה.|נוגה מסתובב בכיוון הפוך לרוב כוכבי הלכת.
+          s|0|חם מפני השמש|עוצמתו של ברק|האוויר בנתיב הברק מתחמם לכ־30,000 מעלות ומתפשט בפתאומיות. ההתפשטות הזו היא הרעם.|ברק חם בערך פי חמישה מפני השמש.|הרעם הוא קולו של אוויר שהתפשט בבת אחת.
+          s|0|הקרח שצף|תכונה נדירה של המים|רוב החומרים מתכווצים כשהם קופאים, ואילו מים מתפשטים בכתשעה אחוזים. לכן קרח צף, ואגמים קופאים מלמעלה.|מים מתרחבים כשהם קופאים.|שכבת הקרח על אגם מגינה על הדגים שמתחתיה.
+          n|0|צוואר ארוך, שבע חוליות|הפתעת הג׳ירפה|לג׳ירפה שבע חוליות צוואר, כמו לאדם. כל אחת מהן פשוט ארוכה מאוד.|לג׳ירפה ולאדם אותו מספר של חוליות צוואר.|לשונה של הג׳ירפה כהה וארוכה מאוד.
+          n|0|טס לאחור|פלא הקוליברי|הקוליברי מניף את כנפיו עשרות פעמים בשנייה, בתנועה הדומה לספרה שמונה. כך הוא מרחף וגם עף אחורה.|הקוליברי יודע לעוף לאחור.|כנפי הקוליברי נעות עשרות פעמים בשנייה.
+          n|0|פרי בתחפושת|מהי בעצם בננה|בהגדרה הבוטנית, בננה היא ענבה ותות שדה אינו. וצמח הבננה איננו עץ אלא עשב ענק.|מבחינה בוטנית בננה היא ענבה.|צמח הבננה הוא עשב ענק ולא עץ.
+          c|0|24 תמונות בשנייה|אשליית התנועה|סרט הוא רצף תמונות דוממות. עם בוא הפסקול התקבע קצב של 24 בשנייה, כדי שהצליל יישמע אחיד.|בכל שנייה של סרט קולנוע חולפות בדרך כלל 24 תמונות.|הפסקול הוא שקיבע את מהירות הקולנוע.
+          c|0|נקישת הסנכרון|תפקיד הקלאפר|התמונה והקול מוקלטים לרוב בנפרד. רגע סגירת הקלאפר נראה ונשמע, ומאפשר לעורך להתאים ביניהם.|הקלאפר נועד לתאם בין הקול לתמונה.|על הקלאפר רשומים מספרי הסצנה והצילום.
+          END_OF_FILE
+          mkdir -p .
+          cat > make.py <<'END_OF_FILE'
+          import glob, json
+          X = []
+          for f in sorted(glob.glob('content/*.txt')):
+              for line in open(f, encoding='utf-8-sig'):
+                  p = [x.strip() for x in line.split('|')]
+                  if len(p) == 7 and p[0] in 'hgtsnc' and len(p[0]) == 1 and p[1] in ('0', '1', '2'):
+                      p[1] = int(p[1])
+                      X.append(p)
+                  elif line.strip():
+                      print('skipped:', f, line.strip())
+          open('app/src/main/assets/extra.js', 'w', encoding='utf-8').write('window.X=' + json.dumps(X, ensure_ascii=False).replace('<', ' '))
+          print('added', len(X))
+          END_OF_FILE
+          mkdir -p app/src/main/assets
+          cat > app/src/main/assets/index.html <<'END_OF_FILE'
+          <!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+          <style>
+          :root{--bg:#f3f5f4;--fg:#22303a;--card:#fff}
+          @media(prefers-color-scheme:dark){:root{--bg:#172027;--fg:#e8edef;--card:#222e37}}
+          *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:sans-serif}
+          h1,h2,.f{font-family:serif}main{padding:16px 14px 90px}
+          .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+          .c{min-height:170px;border-radius:22px 22px 6px 22px;padding:16px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 6px 16px #0002}
+          .c b{font:700 21px serif}.c small{margin-top:6px;opacity:.9}
+          button{font:inherit;border:0;border-radius:30px;padding:10px 16px;background:var(--card);color:var(--fg);margin:4px}
+          .on{background:#3f6f73;color:#fff}
+          nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:var(--card);padding:6px}
+          .feed{position:fixed;inset:0 0 60px;overflow-y:auto;scroll-snap-type:y mandatory}
+          .s{height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:34px;color:#fff}
+          .f{font-size:29px;line-height:1.5}p{font-size:18px;line-height:1.75}
+          #pop{position:fixed;inset:0;z-index:5}
+          </style><main id="m"></main><nav id="nav"></nav><div id="pop" hidden></div>
+          <script src="extra.js"></script>
+          <script>
+          const C={h:['היסטוריה','#8a5a4a'],g:['גיאוגרפיה','#3f6f73'],t:['טכנולוגיה','#4d5d85'],s:['מדע','#735880'],n:['טבע','#56775a'],c:['קולנוע','#8c5368']},P=['העת העתיקה','ימי הביניים','העת החדשה'];
+          const A=[
+          ['h',0,'הקיסר שלא היה נמוך','איך נולד המיתוס על נפוליאון','גובהו של נפוליאון היה כ־1.69 מטר, ממוצע ואף מעט יותר בצרפת של ימיו. הבלבול נוצר בין יחידות המידה הצרפתיות לאנגליות, שהיו שונות באורכן. גם הקריקטורות הבריטיות, שהציגו אותו כגמד זועם, תרמו לכך.','נפוליאון בכלל לא היה נמוך ביחס לבני זמנו.','היחידה הצרפתית „אינץ׳” הייתה ארוכה מהאינץ׳ האנגלי.'],
+          ['h',0,'המחשב מקרקעית הים','מנגנון אנטיקיתרה המסתורי','בשנת 1901 נמשה מספינה טרופה ביוון גוש מתכת חלוד. בתוכו התגלו עשרות גלגלי שיניים עדינים, שחישבו את תנועת השמש והירח וחזו ליקויים. מכשיר בתחכום דומה לא מוכר במשך מאות רבות אחריו.','בים נמצא מכשיר חישוב מהעת העתיקה עם עשרות גלגלי שיניים.','מנגנון אנטיקיתרה ידע לחזות ליקויי חמה ולבנה.'],
+          ['h',1,'לפני גוטנברג','המהפכה של האות הניידת','העתקת ספר ביד ארכה חודשים ארוכים. הדפוס של גוטנברג, באמצע המאה ה־15, הפך את הספר לנגיש. אך בקוריאה הודפס ספר באותיות מתכת ניידות כבר בשנת 1377.','בקוריאה הדפיסו באותיות מתכת עשרות שנים לפני גוטנברג.','לפני הדפוס, העתקת ספר אחד יכלה להימשך חודשים.'],
+          ['h',2,'המלחמה הקצרה בהיסטוריה','זנזיבר מול בריטניה, 1896','לאחר מות הסולטן תפס יורש את השלטון בלי אישור בריטי. האוניות הבריטיות פתחו באש, ותוך פחות משעה הכול הסתיים.','המלחמה הקצרה הידועה נמשכה פחות משעה.','בשנת 1896 נכנעה זנזיבר לפני שהספיקה השעה להסתיים.'],
+          ['g',0,'הים שאי אפשר לטבוע בו','סודו של ים המלח','ים המלח הוא המקום היבשתי הנמוך בעולם, יותר מ־430 מטר מתחת לפני הים. ריכוז המלחים בו גבוה בערך פי עשרה מזה שבאוקיינוס, ולכן הגוף צף בקלות.','ים המלח מלוח בערך פי עשרה מהאוקיינוס.','חוף ים המלח הוא הנקודה היבשתית הנמוכה בעולם.'],
+          ['g',0,'ענקיות וזעירות','מרוסיה ועד הוותיקן','רוסיה משתרעת על פני 11 אזורי זמן: בזמן שבקצה אחד אוכלים ארוחת בוקר, בקצה השני כבר ערב. לעומתה, שטחה של מדינת הוותיקן קטן מחצי קילומטר רבוע.','ברוסיה יש 11 אזורי זמן.','המדינה הקטנה בעולם משתרעת על פחות מחצי קילומטר רבוע.'],
+          ['t',0,'החרק הראשון במחשב','כשה„באג” היה אמיתי','בשנת 1947 מצאו מפעילי מחשב בהרווארד עש שנתקע בממסר. הם הדביקו אותו ביומן העבודה. המילה „באג” לתקלה הייתה בשימוש עוד קודם, והמקרה הפך אותה לאגדה.','פעם נמצא עש אמיתי בתוך מחשב והודבק ביומן התקלות.','המילה „באג” תיארה תקלות עוד לפני עידן המחשבים.'],
+          ['t',0,'המצלמה ששמרה על הקפה','כך נולדה מצלמת הרשת','חוקרים בקיימברידג׳ נמאס להם ללכת למכונת הקפה ולמצוא קנקן ריק. בשנת 1991 הציבו מולה מצלמה ששידרה תמונה למחשביהם.','אחת ממצלמות הרשת הראשונות צפתה בקנקן קפה.','עצלות קטנה של חוקרים הולידה את מצלמת הרשת.'],
+          ['s',0,'אור מן העבר','המסע של קרן שמש','האור נע בכ־300,000 קילומטרים בשנייה. ועדיין, הדרך מהשמש אלינו אורכת כשמונה דקות ועשרים שניות. כשמביטים בשקיעה רואים את השמש כפי שהייתה לפני רגעים.','אור השמש שאתם רואים יצא ממנה לפני כשמונה דקות.','האור מסוגל להקיף את כדור הארץ יותר משבע פעמים בשנייה.'],
+          ['s',0,'העובש שהציל מיליונים','גילוי הפניצילין','בשנת 1928 חזר אלכסנדר פלמינג מחופשה וגילה שעובש בצלחת המעבדה חיסל את החיידקים סביבו. מתוך ההפתעה הזו נולדה האנטיביוטיקה הראשונה בשימוש רחב.','אחת התרופות החשובות בעולם התגלתה בזכות צלחת שהתעפשה.','פלמינג גילה את הפניצילין כששב מחופשה.'],
+          ['n',0,'שלושה לבבות','העולם המופלא של התמנון','לתמנון שלושה לבבות: שניים מזרימים דם לזימים ואחד לשאר הגוף. דמו כחול משום שהוא נושא חמצן בעזרת נחושת. ועורו מחליף צבע בתוך רגע.','לתמנון שלושה לבבות.','דמו של התמנון כחול.'],
+          ['n',0,'הזהב שאינו מתקלקל','פלאי הדבש','דבש מכיל מעט מים והרבה סוכר, והוא חומצי. בתנאים כאלה חיידקים מתקשים להתרבות, ולכן בכלי סגור הוא נשמר שנים רבות מאוד.','דבש שנשמר סגור כמעט אינו מתקלקל.','כדי לייצר קילו דבש, דבורים מבקרות במיליוני פרחים.'],
+          ['c',0,'הרכבת שלא הבריחה איש','אגדת ההקרנה הראשונה','מספרים שצופים בסוף המאה ה־19 נמלטו בבהלה מסרט של רכבת מתקרבת. חוקרים לא מצאו לכך עדויות של ממש, ונראה שזו אגדה שהתנפחה עם השנים.','הסיפור על צופים שברחו מרכבת על המסך הוא כנראה אגדה.','הסרטים הראשונים נמשכו פחות מדקה.'],
+          ['c',0,'אמני הרעשים','איך מייצרים צלילים לסרט','רבים מהצלילים בסרט מוקלטים אחר כך באולפן. קליפות קוקוס הופכות לפרסות סוסים, ושקית עמילן נמעכת נשמעת כצעדים בשלג.','צעדים בשלג בסרט הם לעיתים שקית עמילן נמעכת.','קליפות קוקוס משמשות ליצירת קול של סוסים.']];
+          A.push(...(window.X||[]));
+          const F=A.flatMap((a,i)=>[[i,a[5]],[i,a[6]]]);
+          let S={done:0,pref:{h:1,g:1,t:1,s:1,n:1,c:1},per:[1,1,1],boost:{},likes:[],open:1};
+          try{Object.assign(S,JSON.parse(localStorage.k||'{}'))}catch(e){}
+          const save=()=>localStorage.k=JSON.stringify(S),$=id=>document.getElementById(id);
+          const col=i=>C[A[i][0]][1];
+          const W=i=>{const a=A[i];return S.pref[a[0]]*(a[0]=='h'?S.per[a[1]]:1)*(1+(S.boost[a[0]]||0))};
+          function pick(list,w,last){let l=list.filter(x=>!(last.length>1&&last.every(c=>c==A[w(x)][0])));if(!l.length)l=list;let r=Math.random()*l.reduce((s,x)=>s+W(w(x)),0);return l.find(x=>(r-=W(w(x)))<=0)||l[0]}
+          function order(){let l=A.map((_,i)=>i),o=[];while(l.length){let x=pick(l,i=>i,o.slice(-2).map(i=>A[i][0]));o.push(x);l.splice(l.indexOf(x),1)}return o}
+          let tab='home',cat='',home=order();
+          const cards=l=>'<div class="grid">'+l.map(i=>`<div class="c" style="background:${col(i)}" onclick="read(${i})"><b>${A[i][2]}</b><small>${A[i][3]}</small></div>`).join('')+'</div>';
+          function read(i){const p=$('pop');p.hidden=0;p.innerHTML=`<div style="height:100%;overflow:auto;background:var(--bg);padding:22px"><button onclick="back()">חזרה</button><h1 style="color:${col(i)}">${A[i][2]}</h1><h3>${A[i][3]}</h3><p>${A[i][4]}</p></div>`}
+          function back(){if($('pop').hidden)return false;$('pop').hidden=true;return true}
+          const heart=i=>S.likes.includes(i)?'♥':'♡';
+          function like(n,b){const i=F[n][0],c=A[i][0],at=S.likes.indexOf(n);if(at<0){S.likes.push(n);S.boost[c]=Math.min(1,(S.boost[c]||0)+.25)}else{S.likes.splice(at,1);S.boost[c]=Math.max(0,(S.boost[c]||0)-.25)}save();b.textContent=S.likes.includes(n)?'♥':'♡'}
+          let seen=[],trail=[];
+          function slide(){let l=F.map((_,n)=>n).filter(n=>!seen.includes(n));if(!l.length){seen=[];l=F.map((_,n)=>n)}const n=pick(l,x=>F[x][0],trail.slice(-2));seen.push(n);const i=F[n][0];trail.push(A[i][0]);
+          const d=document.createElement('div');d.className='s';d.style.background=`linear-gradient(160deg,${col(i)},#27343f)`;
+          d.innerHTML=`<span>הידעת?</span><div class="f">${F[n][1]}</div><button onclick="read(${i})">לסיפור המלא</button><button aria-label="אהבתי" style="font-size:28px" onclick="like(${n},this)">${heart(n)}</button>`;
+          new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();const c=A[i][0];if($('feed'))$('feed').append(slide());setTimeout(()=>{if(!S.likes.includes(n)){S.boost[c]=Math.max(0,(S.boost[c]||0)-.05);save()}},5000)}},{threshold:.9}).observe(d);return d}
+          const chips=(k,v,names)=>`<p>${names}</p>`+[['הרבה',2],['רגיל',1],['מעט',.3]].map(x=>`<button class="${S[k][v]==x[1]?'on':''}" onclick="S.${k}['${v}']=${x[1]};save();settings()">${x[0]}</button>`).join('');
+          function settings(){$('m').innerHTML=`<h1>${S.done?'ההעדפות שלי':'ברוכים הבאים לניצוץ'}</h1><p>כמה תרצו מכל נושא ותקופה?</p>`+Object.keys(C).map(k=>chips('pref',k,C[k][0])).join('')+P.map((p,j)=>chips('per',j,p)).join('')+`<p><button class="${S.open?'on':''}" onclick="S.open^=1;save();settings()">עובדה בכל פתיחה: ${S.open?'כן':'לא'}</button></p><p><button class="${S.unlock?'on':''}" onclick="unlock()">עובדה בפתיחת המכשיר: ${S.unlock?'כן':'לא'}</button></p>${S.unlock&&window.Android&&!Android.allowed()?'<p>כדי שזה יעבוד, יש לאשר „הצגה מעל אפליקציות אחרות”.</p><button onclick="Android.permit()">פתיחת ההרשאה</button>':''}<button class="on" onclick="S.done=1;save();home=order();go('home')">שמירה והמשך</button>`}
+          function search(q){$('res').innerHTML=cards(home.filter(i=>(!cat||A[i][0]==cat)&&(A[i][2]+A[i][3]+A[i][4]).includes(q)))}
+          function go(t){tab=t;$('nav').hidden=!S.done;$('nav').innerHTML=[['home','בית'],['feed','ניצוצות'],['fav','אהבתי'],['set','הגדרות']].map(x=>`<button class="${t==x[0]?'on':''}" onclick="go('${x[0]}')">${x[1]}</button>`).join('');const m=$('m');
+          if(t=='home'){m.innerHTML='<h1>מה נגלה היום?</h1><input placeholder="חיפוש" oninput="search(this.value)" style="width:100%;padding:12px;border-radius:30px;border:0"><div style="white-space:nowrap;overflow:auto">'+[['','הכול'],...Object.keys(C).map(k=>[k,C[k][0]])].map(x=>`<button class="${cat==x[0]?'on':''}" onclick="cat='${x[0]}';go('home')">${x[1]}</button>`).join('')+'</div><div id="res"></div>';search('')}
+          if(t=='feed'){m.innerHTML='<div class="feed" id="feed"></div>';$('feed').append(slide())}
+          if(t=='fav')m.innerHTML='<h1>אהבתי</h1>'+(S.likes.length?cards([...new Set(S.likes.map(n=>F[n][0]))]):'<p>סמנו לב על ניצוץ, והוא יחכה לכם כאן.</p>');
+          if(t=='set')settings()}
+          function unlock(){S.unlock=S.unlock?0:1;save();if(window.Android){Android.setUnlock(!!S.unlock);if(S.unlock&&!Android.allowed())Android.permit()}settings()}
+          function splash(){if(!S.done)return;const n=pick(F.map((_,n)=>n),x=>F[x][0],[]),i=F[n][0],p=$('pop');p.hidden=false;p.innerHTML=`<div class="s" style="background:${col(i)}"><span>הידעת?</span><div class="f">${F[n][1]}</div><button onclick="read(${i})">לסיפור המלא</button><button onclick="back()">כניסה לאפליקציה</button><button onclick="window.Android&&Android.close()">סגירה</button></div>`}
+          function resumed(){if(tab=='set')settings()}
+          go(S.done?'home':'set');if(S.open||location.hash=='#unlock')splash();
+          </script></html>
+          END_OF_FILE
+
+      - run: python3 make.py
+      - run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with: {name: nitzotz-apk, path: app/build/outputs/apk/debug/app-debug.apk}
