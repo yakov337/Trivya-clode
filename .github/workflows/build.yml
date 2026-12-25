@@ -33,7 +33,7 @@ jobs:
             <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
             <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
             <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
-            <application android:icon="@mipmap/ic_launcher" android:label="ניצוץ" android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+            <application android:icon="@mipmap/ic_launcher" android:label="דקה של דעת" android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
               <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:configChanges="orientation|screenSize|uiMode">
                 <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
               </activity>
@@ -109,8 +109,8 @@ jobs:
             };
             public void onCreate() {
               getSystemService(NotificationManager.class).createNotificationChannel(
-                new NotificationChannel("u", "ניצוץ", NotificationManager.IMPORTANCE_MIN));
-              startForeground(1, new Notification.Builder(this, "u").setContentTitle("ניצוץ מוכן לפתיחה הבאה")
+                new NotificationChannel("u", "דקה של דעת", NotificationManager.IMPORTANCE_MIN));
+              startForeground(1, new Notification.Builder(this, "u").setContentTitle("עובדה חדשה מחכה לפתיחה הבאה")
                 .setSmallIcon(android.R.drawable.star_on).build());
               registerReceiver(r, new IntentFilter(Intent.ACTION_USER_PRESENT));
             }
@@ -494,12 +494,12 @@ jobs:
           d.innerHTML=`<span>הידעת?</span><div class="f">${F[n][1]}</div><button onclick="read(${i})">לסיפור המלא</button><button aria-label="אהבתי" style="font-size:28px" onclick="like(${n},this)">${heart(n)}</button>`;
           new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();const c=A[i][0];if($('feed'))$('feed').append(slide());setTimeout(()=>{if(!S.likes.includes(n)){S.boost[c]=Math.max(0,(S.boost[c]||0)-.05);save()}},5000)}},{threshold:.9}).observe(d);return d}
           var chips=(k,v,names)=>`<p>${names}</p>`+[['הרבה',2],['רגיל',1],['מעט',.3]].map(x=>`<button class="${S[k][v]==x[1]?'on':''}" onclick="S.${k}['${v}']=${x[1]};save();settings()">${x[0]}</button>`).join('');
-          function settings(){$('m').innerHTML=`<h1>${S.done?'ההעדפות שלי':'ברוכים הבאים לניצוץ'}</h1><p>כמה תרצו מכל נושא ותקופה?</p>`+Object.keys(C).map(k=>chips('pref',k,C[k][0])).join('')+P.map((p,j)=>chips('per',j,p)).join('')+`<p><button class="${S.open?'on':''}" onclick="S.open^=1;save();settings()">עובדה בכל פתיחה: ${S.open?'כן':'לא'}</button></p><p><button class="${S.unlock?'on':''}" onclick="unlock()">עובדה בפתיחת המכשיר: ${S.unlock?'כן':'לא'}</button></p>${S.unlock&&window.Android&&!Android.allowed()?'<p>כדי שזה יעבוד, יש לאשר „הצגה מעל אפליקציות אחרות”.</p><button onclick="Android.permit()">פתיחת ההרשאה</button>':''}<button class="on" onclick="S.done=1;save();home=order();go('home')">שמירה והמשך</button>`}
+          function settings(){$('m').innerHTML=`<h1>${S.done?'ההעדפות שלי':'ברוכים הבאים לדקה של דעת'}</h1><p>כמה תרצו מכל נושא ותקופה?</p>`+Object.keys(C).map(k=>chips('pref',k,C[k][0])).join('')+P.map((p,j)=>chips('per',j,p)).join('')+`<p><button class="${S.open?'on':''}" onclick="S.open^=1;save();settings()">עובדה בכל פתיחה: ${S.open?'כן':'לא'}</button></p><p><button class="${S.unlock?'on':''}" onclick="unlock()">עובדה בפתיחת המכשיר: ${S.unlock?'כן':'לא'}</button></p>${S.unlock&&window.Android&&!Android.allowed()?'<p>כדי שזה יעבוד, יש לאשר „הצגה מעל אפליקציות אחרות”.</p><button onclick="Android.permit()">פתיחת ההרשאה</button>':''}<button class="on" onclick="S.done=1;save();home=order();go('home')">שמירה והמשך</button>`}
           function search(q){$('res').innerHTML=cards(home.filter(i=>(!cat||A[i][0]==cat)&&(A[i][2]+A[i][3]+A[i][4]).includes(q)))}
-          function go(t){tab=t;$('nav').hidden=!S.done;$('nav').innerHTML=[['home','בית'],['feed','ניצוצות'],['fav','אהבתי'],['set','הגדרות']].map(x=>`<button class="${t==x[0]?'on':''}" onclick="go('${x[0]}')">${x[1]}</button>`).join('');const m=$('m');
+          function go(t){tab=t;$('nav').hidden=!S.done;$('nav').innerHTML=[['home','בית'],['feed','ידעת?'],['fav','אהבתי'],['set','הגדרות']].map(x=>`<button class="${t==x[0]?'on':''}" onclick="go('${x[0]}')">${x[1]}</button>`).join('');const m=$('m');
           if(t=='home'){m.innerHTML='<h1>מה נגלה היום?</h1><input placeholder="חיפוש" oninput="search(this.value)" style="width:100%;padding:12px;border-radius:30px;border:0"><div style="white-space:nowrap;overflow:auto">'+[['','הכול'],...Object.keys(C).map(k=>[k,C[k][0]])].map(x=>`<button class="${cat==x[0]?'on':''}" onclick="cat='${x[0]}';go('home')">${x[1]}</button>`).join('')+'</div><div id="res"></div>';search('')}
           if(t=='feed'){m.innerHTML='<div class="feed" id="feed"></div>';$('feed').append(slide())}
-          if(t=='fav')m.innerHTML='<h1>אהבתי</h1>'+(S.likes.length?cards([...new Set(S.likes.map(n=>F[n][0]))]):'<p>סמנו לב על ניצוץ, והוא יחכה לכם כאן.</p>');
+          if(t=='fav')m.innerHTML='<h1>אהבתי</h1>'+(S.likes.length?cards([...new Set(S.likes.map(n=>F[n][0]))]):'<p>סמנו לב על עובדה, והיא יחכה לכם כאן.</p>');
           if(t=='set')settings()}
           function unlock(){S.unlock=S.unlock?0:1;save();if(window.Android){Android.setUnlock(!!S.unlock);if(S.unlock&&!Android.allowed())Android.permit()}settings()}
           function splash(){if(!S.done)return;const n=pick(F.map((_,n)=>n),x=>F[x][0],[]),i=F[n][0],p=$('pop');p.hidden=false;p.innerHTML=`<div class="s" style="background:${col(i)}"><span>הידעת?</span><div class="f">${F[n][1]}</div><button onclick="read(${i})">לסיפור המלא</button><button onclick="back()">כניסה לאפליקציה</button><button onclick="window.Android&&Android.close()">סגירה</button></div>`}
@@ -535,7 +535,7 @@ jobs:
           const s0=slide;slide=()=>{const d=s0();paint(d);return d};
           const sp0=splash;splash=()=>{sp0();paint($('pop').querySelector('.s'))};
           const g0=go;go=t=>{g0(t);const I={home:'🏠',feed:'✨',fav:'💗',set:'⚙️'};[...$('nav').children].forEach((b,j)=>b.insertAdjacentHTML('afterbegin',`<i>${Object.values(I)[j]}</i>`));
-          if(t=='home'){const n=Math.floor(Date.now()/864e5)%F.length;$('m').querySelector('h1').insertAdjacentHTML('afterend',`<div class="hero" onclick="read(${F[n][0]})">✨ הניצוץ של היום<br>${F[n][1]}</div>`)}};
+          if(t=='home'){const n=Math.floor(Date.now()/864e5)%F.length;$('m').querySelector('h1').insertAdjacentHTML('afterend',`<div class="hero" onclick="read(${F[n][0]})">✨ הידעת של היום<br>${F[n][1]}</div>`)}};
           go(tab=='set'||!S.done?'set':'home');if(!$('pop').hidden)paint($('pop').querySelector('.s'));
           </script>
           <style>
@@ -570,11 +570,11 @@ jobs:
           END_OF_FILE
           mkdir -p app/src/main/res/drawable
           cat > app/src/main/res/drawable/fg.xml <<'END_OF_FILE'
-          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108"><path android:fillColor="#FFFFFF" android:pathData="M54,26 Q58,50 82,54 Q58,58 54,82 Q50,58 26,54 Q50,50 54,26Z"/><path android:fillColor="#FFE08A" android:pathData="M73,28 Q74,35 81,36 Q74,37 73,44 Q72,37 65,36 Q72,35 73,28Z"/></vector>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108"><path android:fillColor="#FFFFFF" android:pathData="M54,23a31,31 0 1,1 -0.1,0Z"/><path android:fillColor="#FFC21A" android:pathData="M54,26A28,28 0 0,1 78.2,40L66,47L54,40Z"/><path android:fillColor="#24206B" android:pathData="M52,48C46,43 38,42 31,45L31,67C38,64 46,65 52,70Z"/><path android:fillColor="#24206B" android:pathData="M56,48C62,43 70,42 77,45L77,67C70,64 62,65 56,70Z"/><path android:fillColor="#24206B" android:pathData="M52,29h4v8h-4ZM52,73h4v6h-4Z"/></vector>
           END_OF_FILE
           mkdir -p app/src/main/res/drawable
           cat > app/src/main/res/drawable/bg.xml <<'END_OF_FILE'
-          <shape xmlns:android="http://schemas.android.com/apk/res/android"><gradient android:angle="315" android:startColor="#5EC8F2" android:centerColor="#8A6CF0" android:endColor="#F27BAA"/></shape>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"><gradient android:angle="315" android:startColor="#00B4FF" android:centerColor="#4B4DF0" android:endColor="#9B2FE8"/></shape>
           END_OF_FILE
           mkdir -p app/src/main/res/mipmap-anydpi-v26
           cat > app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'END_OF_FILE'
