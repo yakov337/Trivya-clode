@@ -493,7 +493,7 @@ jobs:
           const d=document.createElement('div');d.className='s';d.style.background=`linear-gradient(160deg,${col(i)},#27343f)`;
           d.innerHTML=`<span>הידעת?</span><div class="f">${F[n][1]}</div><button onclick="read(${i})">לסיפור המלא</button><button aria-label="אהבתי" style="font-size:28px" onclick="like(${n},this)">${heart(n)}</button>`;
           new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();const c=A[i][0];if($('feed'))$('feed').append(slide());setTimeout(()=>{if(!S.likes.includes(n)){S.boost[c]=Math.max(0,(S.boost[c]||0)-.05);save()}},5000)}},{threshold:.9}).observe(d);return d}
-          const chips=(k,v,names)=>`<p>${names}</p>`+[['הרבה',2],['רגיל',1],['מעט',.3]].map(x=>`<button class="${S[k][v]==x[1]?'on':''}" onclick="S.${k}['${v}']=${x[1]};save();settings()">${x[0]}</button>`).join('');
+          var chips=(k,v,names)=>`<p>${names}</p>`+[['הרבה',2],['רגיל',1],['מעט',.3]].map(x=>`<button class="${S[k][v]==x[1]?'on':''}" onclick="S.${k}['${v}']=${x[1]};save();settings()">${x[0]}</button>`).join('');
           function settings(){$('m').innerHTML=`<h1>${S.done?'ההעדפות שלי':'ברוכים הבאים לניצוץ'}</h1><p>כמה תרצו מכל נושא ותקופה?</p>`+Object.keys(C).map(k=>chips('pref',k,C[k][0])).join('')+P.map((p,j)=>chips('per',j,p)).join('')+`<p><button class="${S.open?'on':''}" onclick="S.open^=1;save();settings()">עובדה בכל פתיחה: ${S.open?'כן':'לא'}</button></p><p><button class="${S.unlock?'on':''}" onclick="unlock()">עובדה בפתיחת המכשיר: ${S.unlock?'כן':'לא'}</button></p>${S.unlock&&window.Android&&!Android.allowed()?'<p>כדי שזה יעבוד, יש לאשר „הצגה מעל אפליקציות אחרות”.</p><button onclick="Android.permit()">פתיחת ההרשאה</button>':''}<button class="on" onclick="S.done=1;save();home=order();go('home')">שמירה והמשך</button>`}
           function search(q){$('res').innerHTML=cards(home.filter(i=>(!cat||A[i][0]==cat)&&(A[i][2]+A[i][3]+A[i][4]).includes(q)))}
           function go(t){tab=t;$('nav').hidden=!S.done;$('nav').innerHTML=[['home','בית'],['feed','ניצוצות'],['fav','אהבתי'],['set','הגדרות']].map(x=>`<button class="${t==x[0]?'on':''}" onclick="go('${x[0]}')">${x[1]}</button>`).join('');const m=$('m');
@@ -547,9 +547,9 @@ jobs:
           section{border-radius:32px;padding:18px 10px 22px;margin:18px 0;text-align:center;box-shadow:0 10px 26px #30407022}
           section p{font:700 30px serif;margin:4px 0 14px}section button{width:30%;margin:1.5%;min-height:72px;font-size:23px;padding:6px}
           .set{text-align:center}.set>p{font-size:23px}.set>button,.set>p>button{width:100%;min-height:76px;font-size:24px}
-          #up{position:fixed;left:16px;bottom:128px;width:62px;height:62px;border-radius:50%;padding:0;font-size:30px;z-index:4;color:#fff;background:linear-gradient(135deg,#ff8a65,#e05fa8)}
+          #up{position:fixed;left:14px;bottom:116px;width:46px;height:46px;min-height:0;margin:0;border:0;border-radius:50%;padding:0;font-size:24px;z-index:4;color:#fff;background:#2f7df6}#up[hidden],nav[hidden]{display:none}
           #ptr{text-align:center;font-weight:700;overflow:hidden;height:0}
-          </style><button id="up" hidden aria-label="חזרה למעלה" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button><script>
+          </style><button id="up" hidden aria-label="חזרה למעלה" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button><script>
           const HUE=['#ffb3a7','#ffd86b','#8fe3c0','#8fd0ff','#c3adff','#ff9fd0','#b9ea77','#ffbd7a','#7fe0e6'];
           const h=n=>HUE[((n%9)+9)%9];
           const mix=i=>`radial-gradient(at 0 0,${h(i*2)},transparent 75%),radial-gradient(at 100% 100%,${h(i*2+3)},transparent 75%),${h(i*2+6)}99`;
@@ -630,7 +630,7 @@ jobs:
           "השעון מבגדד": "Water clock",
           "דרך המשי": "Silk Road",
           "מרוץ אל הקוטב": "South Pole",
-          "הבול הראשון": "Penny Black",
+          "הבול הראשון": "Post box",
           "כבל מתחת לים": "Transatlantic telegraph cable",
           "מדינה בלי נהרות": "Desalination",
           "הנהר שחוצה פעמיים": "Congo River",
@@ -763,7 +763,7 @@ jobs:
           "טירה וחפיר": "Castle",
           "המנוע שהזיז עולם": "Steam engine",
           "הבהלה לזהב": "California gold rush",
-          "ההרים שצומחים": "Himalayas",
+          "ההרים שצומחים": "Ama Dablam",
           "מים שאינם מתערבבים": "Meeting of Waters",
           "ארץ מתחת לים": "Kinderdijk",
           "הקוד הריבועי": "QR code",
@@ -844,7 +844,7 @@ jobs:
           "המלח והזהב": "Camel train",
           "הבית של המלך": "Hall of Mirrors",
           "הבול והאוסף": "Stamp collecting",
-          "מדינה של איים נמוכים": "Maldives",
+          "מדינה של איים נמוכים": "Malé",
           "מערה של ענקים": "Hang Son Doong",
           "הנילוס": "Felucca",
           "שיחה עם חוט": "Telephone",
