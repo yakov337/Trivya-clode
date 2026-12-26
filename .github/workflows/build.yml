@@ -23,6 +23,7 @@ jobs:
           android {
             namespace 'app.nitzotz'
             compileSdk 34
+            signingConfigs { debug { storeFile file('app.p12'); storePassword 'daatdaat'; keyAlias 'k'; keyPassword 'daatdaat'; storeType 'pkcs12' } }
             defaultConfig { applicationId 'app.nitzotz'; minSdk 26; targetSdk 34; versionCode 1; versionName '1.0' }
           }
           END_OF_FILE
@@ -426,6 +427,17 @@ jobs:
           n|0|שש זרועות|פתית השלג|פתית שלג מתחיל כגביש זעיר סביב גרגר אבק בענן. בדרכו מטה הוא עובר באזורים בעלי לחות וטמפרטורה שונות, וכל אחד מהם משפיע על צורת הזרועות. לכן קשה מאוד למצוא שני פתיתים זהים.|בלב פתית שלג יש לרוב גרגר אבק.|צורת הפתית מספרת על מזג האוויר שעבר.
           t|0|לנשום מתחת למים|הצוללת|צוללת שוקעת כשהיא ממלאת מכלים במים, ועולה כשאוויר דחוס דוחף אותם החוצה. בתוך הגוף אפשר להפיק חמצן ממי הים ולהתפיל מים לשתייה. צוללות מסוימות יכולות להישאר מתחת לפני הים שבועות רבים.|צוללת מפיקה חמצן לנשימה ממי הים.|צוללת „רואה” בעומק בעזרת צלילים.
           t|0|מלחמה על הלוח|ההיסטוריה של השחמט|מקורו של המשחק בהודו, ומשם עבר לפרס ולעולם הערבי והגיע לאירופה. הביטוי „שח מט” מגיע מפרסית ומתפרש לרוב כ„המלך חסר אונים”. מספר המשחקים האפשריים עצום עד שאין אפשרות מעשית למנות אותם.|הביטוי „שח מט” מגיע מפרסית.|מספר משחקי השחמט האפשריים גדול להפליא.
+          s|0|כשהזמן מתקצב אחרת|יחסות ולוויני ניווט|לפי תורת היחסות, קצב הזמן תלוי במהירות ובכוח הכבידה. שעון בלוויין ניווט נע מהר, ולכן מפגר מעט, אך הוא גם רחוק מהכבידה, ולכן ממהר יותר. בסך הכול הוא מקדים בכ־38 מיליוניות השנייה ביום. בלי תיקון, שגיאת המיקום הייתה מצטברת לקילומטרים.|ללוויני ניווט יש תיקון שנובע מתורת היחסות.|שעון בלוויין ניווט מקדים שעון על הקרקע.
+          s|0|מדוע הכוס לא מתאחה|אנטרופיה|אנטרופיה מודדת, בפשטות, בכמה דרכים זעירות אפשר לסדר מערכת כך שתיראה אותו דבר. יש הרבה יותר דרכים להיות מפוזר מאשר מסודר. לכן במערכת מבודדת האנטרופיה נוטה לגדול: חלב מתערבב בקפה ואינו נפרד מעצמו.|החוק השני של התרמודינמיקה הוא בעיקרו עניין של הסתברות.|מקרר מקטין אנטרופיה בתוכו ומגדיל אותה בחדר.
+          s|0|שני מצבים בבת אחת|סופרפוזיציה קוונטית|בעולם הזעיר חלקיק יכול להיות בצירוף של כמה מצבים, ורק מדידה מניבה תוצאה אחת. מחשב קוונטי מנצל זאת בעזרת קיוביטים. הוא אינו פשוט מנסה את כל התשובות יחד, אלא מתכנן התאבכות שמחזקת תשובות נכונות.|קיוביט יכול להיות בצירוף של 0 ו־1.|מחשב קוונטי מהיר רק בסוגי בעיות מסוימים.
+          s|0|זרם בלי התנגדות|מוליכות־על|יש חומרים שבקירור עז מאבדים לגמרי את ההתנגדות החשמלית. זרם בטבעת כזו יכול להמשיך לזרום זמן רב מאוד. הם גם דוחים שדה מגנטי מתוכם, ולכן מגנט יכול לרחף מעליהם. מגנטים כאלה פועלים בסורקי MRI.|במוליך־על זרם חשמלי כמעט אינו דועך.|מגנט יכול לרחף מעל מוליך־על.
+          s|0|המזרז שאינו מתכלה|זרזים ואנזימים|זרז מציע לתגובה כימית מסלול שדורש פחות אנרגיה, ובסופה הוא נותר כשהיה. הוא אינו משנה את נקודת שיווי המשקל אלא את המהירות להגיע אליה. אנזימים בגופנו הם זרזים מדויקים להפליא.|זרז מאיץ תגובה בלי להתכלות בה.|אנזים ברוק מתחיל לפרק עמילן כבר בפה.
+          s|0|הצופר שמשנה גובה|אפקט דופלר|כשמקור גלים מתקרב, הגלים נדחסים והתדר שנקלט גבוה יותר; כשהוא מתרחק, התדר נמוך. כך נשמע אמבולנס חולף. אותו עיקרון משמש למדידת מהירות במכ״ם ולמדידת זרימת דם באולטרסאונד.|מכ״ם מהירות נשען על אפקט דופלר.|צופר מתקרב נשמע גבוה מצופר מתרחק.
+          s|0|לפצל את הגרעין|ביקוע גרעיני|כשניוטרון פוגע בגרעין כבד כמו אורניום־235, הגרעין מתפצל, משתחררת אנרגיה ונפלטים ניוטרונים נוספים. אם הם מבקעים גרעינים נוספים נוצרת תגובת שרשרת. בכור, מוטות בקרה סופגים ניוטרונים ושומרים על קצב קבוע.|בכור גרעיני שולטים בעזרת בליעת ניוטרונים.|מעט מסה שנעלמת הופכת לאנרגיה רבה.
+          t|0|המתג הזעיר|מוליכים למחצה וטרנזיסטור|סיליקון טהור מוליך חשמל חלש. הוספה מבוקרת של מעט יסודות אחרים קובעת כיצד ינועו בו המטענים. מכך בונים טרנזיסטור, מתג שנשלט במתח חשמלי. בשבב מודרני מיליארדי מתגים כאלה.|בשבב אחד יכולים להיות מיליארדי טרנזיסטורים.|אילוח הוא הוספה מכוונת של „זיהום” לסיליקון.
+          t|0|הודעה בחתיכות|מיתוג מנות|באינטרנט כל הודעה מפורקת למנות קטנות, ולכל אחת כתובת יעד. המנות יכולות לעבור בנתיבים שונים ולהיות מורכבות מחדש בסופן. אם אחת אבדה, מבקשים רק אותה שוב. כך הרשת עמידה גם כשקו אחד נופל.|תמונה שנשלחת ברשת מחולקת למנות רבות.|מנות של אותה הודעה עשויות לעבור בדרכים שונות.
+          t|0|ללמוד מדוגמאות|רשתות נוירונים מלאכותיות|רשת כזו בנויה משכבות של חישובים פשוטים המחוברים במשקלים. באימון היא משווה את תשובתה לתשובה הנכונה, ומתקנת את המשקלים מעט בכל פעם בשיטה שנקראת פעפוע לאחור. איש אינו כותב לה את הכללים במפורש.|רשת נוירונים לומדת בתיקון חוזר של משקלים.|איכות הלמידה תלויה מאוד בדוגמאות.
+          s|0|מים שנודדים|אוסמוזה|דרך קרום שמעביר מים אך לא מומסים, המים נעים אל הצד המרוכז יותר. לכן מלפפון במלח מגיר נוזלים. בהתפלה מפעילים לחץ חזק והופכים את הכיוון: אוסמוזה הפוכה.|התפלת מים נשענת על אוסמוזה הפוכה.|מלח מוציא מים מירקות באוסמוזה.
           END_OF_FILE
           mkdir -p .
           cat > make.py <<'END_OF_FILE'
@@ -494,7 +506,8 @@ jobs:
           try{Object.assign(S,JSON.parse(localStorage.k||'{}'))}catch(e){}
           const save=()=>localStorage.k=JSON.stringify(S),$=id=>document.getElementById(id);
           const col=i=>C[A[i][0]][1];
-          const W=i=>{const a=A[i];return S.pref[a[0]]*(a[0]=='h'?S.per[a[1]]:1)*(1+(S.boost[a[0]]||0))};
+          const SD={"h": "011022101211221001111120021021201011111121011221021101121011110020021220002220", "g": "01022111100111211210020202020120102200221201200022010", "t": "00002111010011201001212100000001112111101210021000", "s": "020110011111111111021021111111111111111211222001111111", "n": "100122210101000002101110101200102100222211221001201002102", "c": "010110000001010000001000110"};const sk=i=>{const c=A[i][0];return c+(SD[c][A.slice(0,i).filter(a=>a[0]==c).length]||0)};
+          var W=i=>{const a=A[i];return S.pref[a[0]]*(a[0]=='h'?S.per[a[1]]:1)*(1+(S.boost[a[0]]||0))*((S.sub||{})[sk(i)]||1)*(1+((S.sb||{})[sk(i)]||0))};
           function pick(list,w,last){let l=list.filter(x=>!(last.length>1&&last.every(c=>c==A[w(x)][0])));if(!l.length)l=list;let r=Math.random()*l.reduce((s,x)=>s+W(w(x)),0);return l.find(x=>(r-=W(w(x)))<=0)||l[0]}
           function order(){let l=A.map((_,i)=>i),o=[];while(l.length){let x=pick(l,i=>i,o.slice(-2).map(i=>A[i][0]));o.push(x);l.splice(l.indexOf(x),1)}return o}
           let tab='home',cat='',home=order();
@@ -575,323 +588,68 @@ jobs:
           search=q=>{list=home.filter(i=>(!cat||A[i][0]==cat)&&(A[i][2]+A[i][3]+A[i][4]).includes(q));at=0;$('res').innerHTML=list.length?'<div class="grid"></div>':'<p>לא נמצאו מאמרים.</p>';more()};
           addEventListener('scroll',()=>{$('up').hidden=scrollY<600;if(tab=='home'&&innerHeight+scrollY>document.body.offsetHeight-900)more()});
           const c0=chips;let ci=0;chips=(k,v,n)=>`<section style="background:${mix(k=='per'?+v+6:'hgtsnc'.indexOf(v))}">${c0(k,v,n)}</section>`;
-          const g1=go;go=t=>{const y=scrollY,same=t==tab;g1(t);$('m').className=t=='set'?'set':'';if(!(same&&t=='set'))scrollTo(0,0);if(t=='home')$('m').insertAdjacentHTML('afterbegin',`<div id="ptr">↻ משכו לרענון</div><p style="text-align:center;margin:0">${A.length} מאמרים מחכים לכם</p>`)};
+          const g1=go;go=t=>{const y=scrollY,same=t==tab;g1(t);$('m').className=t=='set'?'set':'';if(!(same&&t=='set'))scrollTo(0,0);if(t=='home')$('m').insertAdjacentHTML('afterbegin',`<div id="ptr">↻ משכו לרענון</div>`)};
           let y0=null,d=0;
           addEventListener('touchstart',e=>{y0=tab=='home'&&scrollY<=0&&$('pop').hidden?e.touches[0].clientY:null;d=0});
           addEventListener('touchmove',e=>{if(y0==null||!$('ptr'))return;d=e.touches[0].clientY-y0;const p=$('ptr');p.style.height=Math.max(0,Math.min(70,d/2))+'px';p.textContent=d>130?'↻ שחררו לרענון':'↻ משכו לרענון'});
           addEventListener('touchend',()=>{if(y0!=null&&d>130){home=order();go('home')}else if($('ptr'))$('ptr').style.height=0;y0=null});
           go(tab);
-          </script></html>
-          END_OF_FILE
-          mkdir -p app/src/main/res/drawable
-          cat > app/src/main/res/drawable/fg.xml <<'END_OF_FILE'
-          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108"><path android:fillColor="#FFFFFF" android:pathData="M52,57C45,52 35,51 27,55L27,76C35,73 45,74 52,79Z"/><path android:fillColor="#FFFFFF" android:pathData="M56,57C63,52 73,51 81,55L81,76C73,73 63,74 56,79Z"/><path android:fillColor="#FFC21A" android:pathData="M54,22a15,15 0 1,1 -0.1,0Z"/><path android:fillColor="#24206B" android:pathData="M52,27h4v9h7v4h-11Z"/></vector>
-          END_OF_FILE
-          mkdir -p app/src/main/res/drawable
-          cat > app/src/main/res/drawable/bg.xml <<'END_OF_FILE'
-          <shape xmlns:android="http://schemas.android.com/apk/res/android"><gradient android:angle="315" android:startColor="#00B4FF" android:centerColor="#4B4DF0" android:endColor="#9B2FE8"/></shape>
-          END_OF_FILE
-          mkdir -p app/src/main/res/mipmap-anydpi-v26
-          cat > app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'END_OF_FILE'
-          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@drawable/bg"/><foreground android:drawable="@drawable/fg"/></adaptive-icon>
-          END_OF_FILE
-          mkdir -p .
-          cat > fetch.py <<'END_OF_FILE'
-          import json, time, urllib.request, urllib.parse
-          M = {
-          "הקיסר שלא היה נמוך": "Napoleon",
-          "המחשב מקרקעית הים": "Antikythera mechanism",
-          "לפני גוטנברג": "Printing press",
-          "המלחמה הקצרה בהיסטוריה": "Stone Town",
-          "הים שאי אפשר לטבוע בו": "Dead Sea",
-          "ענקיות וזעירות": "St. Peter's Basilica",
-          "החרק הראשון במחשב": "Harvard Mark II",
-          "המצלמה ששמרה על הקפה": "Trojan Room coffee pot",
-          "אור מן העבר": "Sun",
-          "העובש שהציל מיליונים": "Penicillium",
-          "שלושה לבבות": "Octopus",
-          "הזהב שאינו מתקלקל": "Honey",
-          "הרכבת שלא הבריחה איש": "Train",
-          "אמני הרעשים": "Foley (filmmaking)",
-          "הר מעשה ידי אדם": "Great Pyramid of Giza",
-          "הבטון שמרפא את עצמו": "Pantheon, Rome",
-          "שביתת נשק לספורט": "Olympia, Greece",
-          "בלי קרניים": "Gjermundbu helmet",
-          "המסע של הנייר": "Paper",
-          "המגדל הזמני": "Eiffel Tower",
-          "האגם העמוק בתבל": "Olkhon Island",
-          "גבוה יותר מאוורסט": "Mauna Kea",
-          "מדבר של קרח": "Iceberg",
-          "עיר על שתי יבשות": "Bosphorus Bridge",
-          "סדר המקשים": "QWERTY",
-          "שיחה מהמדרכה": "Motorola DynaTAC",
-          "יום ארוך משנה": "Venus",
-          "חם מפני השמש": "Lightning",
-          "הקרח שצף": "Ice",
-          "צוואר ארוך, שבע חוליות": "Giraffe",
-          "טס לאחור": "Hummingbird",
-          "פרי בתחפושת": "Banana",
-          "24 תמונות בשנייה": "Movie projector",
-          "נקישת הסנכרון": "Clapperboard",
-          "הגשר הזהוב": "Golden Gate Bridge",
-          "אור מהעבר הרחוק": "Milky Way",
-          "שעון של פרחים": "Common sunflower",
-          "כוח סוס": "Horse",
-          "לרוץ על גלגלים": "Dandy horse",
-          "מדינה של כיכרות": "Guaita",
-          "ריצת מרתון": "Marathon, Greece",
-          "שבעה ונשאר אחד": "Lighthouse of Alexandria",
-          "צבא החרס": "Terracotta Army",
-          "השעון מבגדד": "Water clock",
-          "דרך המשי": "Silk Road",
-          "מרוץ אל הקוטב": "South Pole",
-          "הבול הראשון": "Post box",
-          "כבל מתחת לים": "Transatlantic telegraph cable",
-          "מדינה בלי נהרות": "Desalination",
-          "הנהר שחוצה פעמיים": "Congo River",
-          "ארץ אלף האגמים": "Lake Saimaa",
-          "מדינה בתוך מדינה": "Maletsunyane Falls",
-          "לפני החשמל": "Yakhchāl",
-          "הדבקה מקרית": "Post-it Note",
-          "הרעיון מהקוצים": "Velcro",
-          "הפס שקונים איתו": "Barcode",
-          "צליל בחלל": "Astronaut",
-          "היסוד שזוהה בשמש": "Helium",
-          "מתכת בכף היד": "Gallium",
-          "יהלום ועיפרון": "Diamond",
-          "עשב שרץ לגובה": "Bamboo",
-          "אבא בהיריון של ים": "Seahorse",
-          "מפה בריקוד": "Waggle dance",
-          "ישן בחצי מוח": "Dolphin",
-          "המצלמה שנכלאה בארון": "Movie camera",
-          "הקסם הירוק": "Chroma key",
-          "תנועה מבובות": "Stop motion",
-          "הספרייה מנינוה": "Library of Ashurbanipal",
-          "אבן שפתחה שפה": "Rosetta Stone",
-          "הספרה שלא הייתה": "0",
-          "רכבת מתחת לעיר": "Metropolitan Railway",
-          "הציור שנעלם": "Louvre",
-          "יבשת שהיא מדינה": "Uluru",
-          "אלפי איים": "Raja Ampat Islands",
-          "מראה ענקית": "Salar de Uyuni",
-          "הדגל שאינו מלבני": "Annapurna",
-          "חום במקרה": "Microwave oven",
-          "העכבר מעץ": "Computer mouse",
-          "הסימן של הדואר": "At sign",
-          "תמונה ראשונה": "View from the Window at Le Gras",
-          "צבעי השמיים": "Sky",
-          "מהיר אך מאוחר": "Thunderstorm",
-          "כבד יותר מעופרת": "Gold",
-          "רותח בקור": "Mount Everest",
-          "חותם אישי": "Dog",
-          "ראש כמעט מסתובב": "Owl",
-          "אצבעות בחוטם": "Elephant",
-          "הלטאה שמצמיחה": "Lizard",
-          "לפני הצבע": "Black-and-white",
-          "עיר שהיא אשליה": "Backlot",
-          "חוקים על אבן": "Code of Hammurabi",
-          "מים מהרים": "Pont du Gard",
-          "המפה של אידריסי": "Tabula Rogeriana",
-          "הבלון הראשון": "Montgolfier brothers",
-          "התעלה בין הימים": "Suez Canal",
-          "אי של בשמים": "Clove",
-          "הגג של העולם": "Namtso",
-          "עיר על מים": "Venice",
-          "המפל הגבוה": "Angel Falls",
-          "זכוכית שלא מתנפצת": "Laminated glass",
-          "מדרגות נעות": "Escalator",
-          "מסך של מגע": "Touchscreen",
-          "מנעול קדום": "Pin tumbler lock",
-          "קשת מלאה": "Rainbow",
-          "הד לבן": "Snow",
-          "מגנט ענק": "Compass",
-          "קל מאוויר": "Balloon",
-          "משושים מושלמים": "Honeycomb",
-          "אדריכל הנהרות": "Beaver",
-          "לשון דביקה": "Chameleon",
-          "עצים נמוכים מדשא": "Salix herbacea",
-          "מהירות משתנה": "Slow motion",
-          "זכוכית מסוכר": "Breakaway glass",
-          "הכתב הראשון": "Cuneiform",
-          "העיר שבסלע": "Petra",
-          "ספר הנוסעים": "Travels of Marco Polo",
-          "המירוץ נגד השעון": "Marine chronometer",
-          "הפוני אקספרס": "Pony Express",
-          "היער הגדול": "Amazon rainforest",
-          "ארץ האש והקרח": "Skógafoss",
-          "הים בלי חוף": "Sargassum",
-          "חוט של אור": "Optical fiber",
-          "מילה ששרדה": "Floppy disk",
-          "הרוכסן": "Zipper",
-          "משקל משתנה": "Moon",
-          "הלב שלא נח": "Heart",
-          "צבע ראשון מלאכותי": "Mauveine",
-          "הציפור והמסע": "Arctic tern",
-          "אור חי": "Firefly",
-          "ענק עדין": "Blue whale",
-          "מלח בלי כוס": "Gull",
-          "מוזיקה שמספרת": "Film score",
-          "שעת הזהב": "Golden hour (photography)",
-          "שעון של צל": "Sundial",
-          "מטבע ראשון": "Lydia",
-          "עיניים חדשות": "Glasses",
-          "שפה אחת למידות": "Metre",
-          "אזורי הזמן": "Greenwich",
-          "המקום היבש": "Atacama Desert",
-          "אלף פנים": "Iron Gates",
-          "היער על המים": "Sundarbans",
-          "מצוקים ומפרצים": "Geirangerfjord",
-          "המעלית הבטוחה": "Elevator",
-          "קירור לבית": "Air conditioning",
-          "שלושה צבעים": "Traffic light",
-          "הדיו שלא נמרחת": "Ballpoint pen",
-          "כוכב שאינו כוכב": "Venus",
-          "אלכימיה של עלה": "Leaf",
-          "נמס ולא נעלם": "Sugar",
-          "קול מחקה": "Lyrebird",
-          "עקשנות זעירה": "Ant",
-          "שינה על רגל": "Flamingo",
-          "חורף בלי ארוחה": "Hibernation",
-          "האריה שואג": "Sound editor (filmmaking)",
-          "גלגל ראשון": "Potter's wheel",
-          "ברק מהים": "Lighthouse",
-          "המספרים של פיבונאצ׳י": "Fibonacci sequence",
-          "מסע סביב העולם": "Victoria (ship)",
-          "נקודה וקו": "Morse code",
-          "אי הענק": "Ilulissat Icefjord",
-          "ים בלב היבשה": "Caspian Sea",
-          "ארץ ההרים והפעמונים": "Paro Taktsang",
-          "מחשב בגודל חדר": "ENIAC",
-          "שן כחולה": "Bluetooth",
-          "מצלמה בלי סרט": "Digital camera",
-          "חלל בתוך הכול": "Atom",
-          "מי נמשך למגנט": "Magnet",
-          "שבעה צבעים מאור לבן": "Prism (optics)",
-          "לב של ענק": "Blue whale",
-          "ריח של גשם": "Petrichor",
-          "בית על הגב": "Tortoise",
-          "מעופף בחושך": "Bat",
-          "הדימוי שזז": "Flip book",
-          "גשם שנראה": "Rain",
-          "חותם על טבעת": "Cylinder seal",
-          "הכביש הרומי": "Roman roads",
-          "טירה וחפיר": "Castle",
-          "המנוע שהזיז עולם": "Steam engine",
-          "הבהלה לזהב": "California gold rush",
-          "ההרים שצומחים": "Ama Dablam",
-          "מים שאינם מתערבבים": "Meeting of Waters",
-          "ארץ מתחת לים": "Kinderdijk",
-          "הקוד הריבועי": "QR code",
-          "מנעול דיגיטלי": "Password",
-          "לוויין ראשון": "Sputnik 1",
-          "שקל כמו ענן": "Cumulus cloud",
-          "כוחה של תהודה": "Swing (seat)",
-          "האפס המוחלט": "Absolute zero",
-          "הדג שיורה": "Archerfish",
-          "ארמון של עפר": "Termite",
-          "מאגר המים החי": "Adansonia",
-          "מלך הצלילה": "Peregrine falcon",
-          "ענקים בזעיר אנפין": "Miniature effect",
-          "ציור על זכוכית": "Matte painting",
-          "עיר מתוכננת": "Mohenjo-daro",
-          "הכתב על עורות": "Parchment",
-          "שעון המגדל": "Astronomical clock",
-          "הקרב שאחרי השלום": "Battle of New Orleans",
-          "התמונה של הסוס": "The Horse in Motion",
-          "אגם ורוד": "Lake Hillier",
-          "הקניון הגדול": "Grand Canyon",
-          "ארץ השמש של חצות": "Midnight sun",
-          "המצר הצר": "Rock of Gibraltar",
-          "מכונה שאורגת לפי קוד": "Jacquard machine",
-          "אוזן למרחק": "Stethoscope",
-          "קרניים נעלמות": "X-ray",
-          "הטיפה העגולה": "Surface tension",
-          "צליל של כוס": "Wine glass",
-          "פלסמה": "Plasma (physics)",
-          "אלוף הקפיצה": "Flea",
-          "המים בדבשת": "Camel",
-          "פרח ענק": "Rafflesia",
-          "עץ שמשיל": "Cork oak",
-          "כתוביות ביניים": "Intertitle",
-          "קולנוע בחצר": "Movie projector",
-          "מילון ראשון": "Clay tablet",
-          "נקבת חזקיהו": "Siloam tunnel",
-          "בית החכמה": "House of Wisdom",
-          "מברק באנגליה": "Electrical telegraph",
-          "המנסה והטועה": "Incandescent light bulb",
-          "אגם שנעלם": "Aral Sea",
-          "ההר השטוח": "Table Mountain",
-          "המדבר החם והקר": "Gobi Desert",
-          "אוכל בקופסה": "Tin can",
-          "הטיסה הראשונה": "Wright Flyer",
-          "קריאה באצבעות": "Braille",
-          "חמצן כחול": "Liquid oxygen",
-          "רעש של קונכייה": "Seashell",
-          "הזכוכית": "Glass",
-          "מעבר צבעים": "Autumn leaf color",
-          "ענקי היער": "Sequoia sempervirens",
-          "שיניים שלא נגמרות": "Shark",
-          "הציפור האורגת": "Weaverbird",
-          "קול שהוחלף": "Dubbing (filmmaking)",
-          "לוח הסיפור": "Storyboard",
-          "תגלית לוהטת": "Gunpowder",
-          "כלי שחש רעידות": "Seismometer",
-          "טחנה ברוח": "Windmill",
-          "השלג ששינה מערכה": "French invasion of Russia",
-          "מטוס מעל האוקיינוס": "Spirit of St. Louis",
-          "שתי בירות ויותר": "Cape Town",
-          "האי שנולד": "Surtsey",
-          "הנהר ההפוך": "Tonlé Sap",
-          "הצפון בכף היד": "Compass",
-          "מחיקה": "Eraser",
-          "כספומט": "Automated teller machine",
-          "חשמל של שיער": "Static electricity",
-          "סופה של קרח": "Hail",
-          "לחץ עמוק": "Bathyscaphe",
-          "ראשון לפרוח": "Almond",
-          "מלח העצים": "Tamarix",
-          "עוף ענק": "Common ostrich",
-          "שיירה במדבר": "Cataglyphis",
-          "צל ואור": "Stage lighting",
-          "המצלמה הנוסעת": "Camera dolly",
-          "יער של עמודים": "Karnak",
-          "מכתבים מהמדבר": "Amarna letters",
-          "המלח והזהב": "Camel train",
-          "הבית של המלך": "Hall of Mirrors",
-          "הבול והאוסף": "Stamp collecting",
-          "מדינה של איים נמוכים": "Malé",
-          "מערה של ענקים": "Hang Son Doong",
-          "הנילוס": "Felucca",
-          "שיחה עם חוט": "Telephone",
-          "קול בתוך חריץ": "Phonograph",
-          "לוח שמש": "Solar panel",
-          "ריח הבצל": "Onion",
-          "קפה ומדע": "Coffee",
-          "מלח בדרכים": "Road salt",
-          "החיה האיטית": "Sloth",
-          "אגרוף מהים": "Mantis shrimp",
-          "הזית": "Olive",
-          "קוצים בהגנה": "Hedgehog",
-          "קול סביב": "Surround sound",
-          "מסך נקוב": "Movie screen",
-          "בית מרחץ ציבורי": "Thermae",
-          "נמל מלאכותי": "Caesarea Maritima",
-          "מדריך לנוסע": "Benjamin of Tudela",
-          "העיר שבערה": "Great Fire of London",
-          "הרכבת הראשונה בארץ": "Jaffa–Jerusalem railway",
-          "הים האדום": "Coral reef",
-          "הכנרת": "Sea of Galilee",
-          "מכתש בנגב": "Makhtesh Ramon",
-          "השקיה בטיפות": "Drip irrigation",
-          "הזיכרון הנייד": "USB flash drive",
-          "מפתח סודי": "Key (cryptography)",
-          "זוגות בטבע": "Prime number",
-          "נייר מקופל": "Paper",
-          "יום הולדת משותף": "Birthday cake",
-          "הנשר המקראי": "Griffon vulture",
-          "שפן שאינו ארנב": "Rock hyrax",
-          "יעל על המצוק": "Nubian ibex",
-          "הרקפת": "Cyclamen persicum",
-          "מספר לכל רגע": "Timecode"
-          }
-          M.update({"העיר שבעננים": "Machu Picchu", "חומה של אלפי קילומטרים": "Great Wall of China", "זירה עם מעליות": "Colosseum", "צעד על הירח": "Apollo 11", "אורות בשמיים": "Aurora", "העשן הרועם": "Victoria Falls", "פסלים שמביטים": "Moai", "נראית מהשמיים": "Great Barrier Reef", "טבעות של קרח": "Saturn", "אבות מסורים": "Emperor penguin", "אלוף המהירות": "
+          </script><style id="dyn"></style><script>
+          const SN={h:['אנשים ומאורעות','המצאות ותרבות','מבנים וערים'],g:['ימים ונהרות','ארצות וערים','הרים, מדבר ופלאים'],t:['מחשבים ותקשורת','המצאות ביומיום','מנועים ותחבורה'],s:['חלל','פיזיקה וכימיה','גוף, חיים ומספרים'],n:['חיות היבשה','ים ועופות','צמחים ואקלים'],c:['צילום ואולפן','צליל']};
+          S.sub=S.sub||{};S.sb=S.sb||{};S.read=S.read||{};S.facts=S.facts||{};S.fs=S.fs||1;S.cs=S.cs||1;
+          Object.keys(SN).forEach(c=>SN[c].forEach((_,d)=>S.sub[c+d]=S.sub[c+d]||1));
+          const day=n=>new Date(Date.now()-n*864e5).toLocaleDateString('en-CA');
+          function tick(){if(S.day==day(0))return;S.streak=S.day==day(1)?(S.streak||0)+1:1;S.days=(S.days||0)+1;S.day=day(0);save()}
+          function size(){const f=S.fs,h=[130,190,250][S.cs];$('dyn').textContent=`body{font-size:${19*f}px}p{font-size:${19*f}px}h1{font-size:${38*f}px}button{font-size:${19*f}px}.hero{font-size:${24*f}px}.s .f{font-size:${33*f}px}.c .tx b{font-size:${(S.cs?23:19)*f}px}.c .tx small{font-size:${16*f}px}.art{height:${h}px}section p{font-size:${27*f}px}nav button{font-size:14px}`+(S.cs==2?'.grid{grid-template-columns:1fr}':'')}
+          const rd=read;read=i=>{rd(i);S.read[A[i][2]]=1;save()};
+          const lk=like;like=(n,b)=>{lk(n,b);const k=sk(F[n][0]);S.sb[k]=S.likes.includes(n)?Math.min(1,(S.sb[k]||0)+.25):Math.max(0,(S.sb[k]||0)-.25);save()};
+          const sl=slide;slide=()=>{const d=sl(),n=seen[seen.length-1];new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();S.facts[n]=1;save();setTimeout(()=>{const k=sk(F[n][0]);if(!S.likes.includes(n)){S.sb[k]=Math.max(0,(S.sb[k]||0)-.05);save()}},5000)},{threshold:.9}).observe(d);return d};
+          const RK=[['מתחיל סקרן',0],['תלמיד',50],['שוחר דעת',120],['חוקר צעיר',220],['ידען',360],['בקי',550],['משכיל',800],['חכם',1150],['אנציקלופדיה',1600],['ויקיפדיה מהלכת',2200]];
+          const pts=()=>(S.days||0)*10+(S.correct||0)*5;
+          const box=(n,t)=>`<section style="background:${mix(n)}">${t}</section>`;
+          let Q=null;
+          const shuf=l=>l.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+          function start(){const pool=A.map((_,i)=>i).filter(i=>S.read[A[i][2]]);Q={at:0,ok:0,list:shuf(pool).slice(0,10).map(i=>({i,f:A[i][5+(Math.random()<.5)],o:shuf([i,...shuf(A.map((_,j)=>j).filter(j=>j!=i&&A[j][0]==A[i][0])).slice(0,3)])}))};ask()}
+          function ask(){const q=Q.list[Q.at];$('m').innerHTML=`<h1>שאלה ${Q.at+1} מתוך ${Q.list.length}</h1><div class="hero">${q.f}<br><small>על איזה מאמר מדובר?</small></div>`+q.o.map(j=>`<p><button style="width:100%" data-j="${j}" onclick="answer(${j},this)">${A[j][3]}</button></p>`).join('')}
+          function answer(j,b){if(Q.done)return;Q.done=1;const q=Q.list[Q.at];if(j==q.i)Q.ok++;else b.style.background='#ffc9c9';const r=$('m').querySelector(`[data-j="${q.i}"]`);r.style.background='#b8efc0';setTimeout(()=>{Q.done=0;if(++Q.at<Q.list.length)return tab=='quiz'&&ask();S.quizDay=day(0);S.last=`${Q.ok} מתוך ${Q.list.length}`;S.correct=(S.correct||0)+Q.ok;if(Q.ok==Q.list.length)S.perfect=(S.perfect||0)+1;save();if(tab=='quiz')go('quiz')},1100)}
+          function quizPage(){const p=pts(),r=RK.filter(x=>p>=x[1]).length-1,nx=RK[r+1],n=Object.keys(S.read).length;
+          const B=[['🔥 3 ימים ברצף',S.streak>=3],['🌟 שבוע ברצף',S.streak>=7],['👑 חודש ברצף',S.streak>=30],['🎯 חידון מושלם',S.perfect],['📚 10 מאמרים',n>=10],['🏛️ 100 מאמרים',n>=100]];
+          $('m').innerHTML='<h1>האתגר היומי</h1>'+box(1,`<p>דרגה ${r+1}: ${RK[r][0]}</p>${p} נקודות${nx?`<br>עוד ${nx[1]-p} לדרגת „${nx[0]}”`:''}<br><progress style="width:80%" max="${nx?nx[1]-RK[r][1]:1}" value="${nx?p-RK[r][1]:1}"></progress><br>🔥 רצף של ${S.streak} ימים`)+box(4,'<p>החידון של היום</p>'+(S.quizDay==day(0)?`סיימת! ${S.last}. מחר מחכה חידון חדש.`:n<3?'קראו לפחות 3 מאמרים, והחידון ייפתח.':'<button onclick="start()">מתחילים</button>'))+box(2,'<p>הישגים</p>'+B.map(b=>`<div style="opacity:${b[1]?1:.35}">${b[0]}${b[1]?' ✓':''}</div>`).join(''))}
+          const st=settings;settings=()=>{st();const save_=[...$('m').children].find(e=>e.textContent=='שמירה והמשך');
+          const pick_=(k,l)=>l.map((x,j)=>`<button class="${S[k]==(k=='fs'?x[1]:j)?'on':''}" onclick="S.${k}=${k=='fs'?x[1]:j};save();size();settings()">${x[0]}</button>`).join('');
+          save_.insertAdjacentHTML('beforebegin','<h1>תתי־נושאים</h1>'+Object.keys(SN).map((c,n)=>box(n,`<p>${C[c][0]}</p>`+SN[c].map((t,d)=>c0('sub',c+d,t)).join(''))).join('')+box(6,'<p>גודל הכתב</p>'+pick_('fs',[['קטן',.88],['רגיל',1],['גדול',1.18],['ענק',1.36]]))+box(7,'<p>גודל הכרטיסים</p>'+pick_('cs',[['קטן'],['בינוני'],['גדול']]))+box(3,`<p>ההתקדמות שלי</p>מאמרים שקראתי: ${A.filter(a=>S.read[a[2]]).length} מתוך ${A.length}<br>עובדות שראיתי: ${Object.keys(S.facts).length} מתוך ${F.length}`))};
+          const g2=go;go=t=>{tick();g2(t);$('nav').insertAdjacentHTML('beforeend',`<button class="${t=='quiz'?'on':''}" onclick="go('quiz')"><i>🏆</i>אתגר</button>`);if(t=='quiz'){$('m').className='set';quizPage()}};
+          size();go(tab);
+          </script>
+          <style>
+          #menu{position:fixed;top:10px;right:10px;width:46px;height:46px;min-height:0;margin:0;padding:0;border-radius:50%;z-index:4;font-size:22px!important;background:#fff}
+          #side{position:fixed;inset:0;z-index:6;background:#2630427a}#side>div{position:absolute;top:0;bottom:0;right:0;width:80%;max-width:340px;background:#fff;padding:26px 16px;overflow:auto;border-radius:30px 0 0 30px;text-align:center}
+          #side button{width:100%;margin:7px 0;min-height:68px}#side[hidden]{display:none}
+          .story{max-width:620px;margin:0 auto;padding:18px 20px 80px}.story h1{line-height:1.2;margin:14px 0 6px}.story h3{text-align:center;color:#7b5fd0;font-size:1.2em;margin:0 0 14px}
+          .story p{font:1.22em/1.95 'Noto Serif Hebrew','Frank Ruehl CLM',serif;text-align:justify;text-align-last:center;margin:0 0 26px}
+          .story p.lead{font-size:1.38em;font-weight:700;color:#3a2f7a}.story .hero{text-align:center}
+          .story hr{width:70px;height:5px;border:0;border-radius:3px;margin:22px auto;background:linear-gradient(90deg,#6d7cf5,#f27baa)}
+          </style><button id="menu" aria-label="תפריט" onclick="$('side').hidden=false">☰</button><div id="side" hidden onclick="if(event.target==this)this.hidden=true"><div></div></div><script>
+          const EX2={
+          'הבטון שמרפא את עצמו':'הרומאים ערבבו סיד עם אפר געשי, ובמבנים ימיים התגבשו בתוך החומר מינרלים שחיזקו אותו עם השנים. מהנדסים חוקרים כיום את השיטה, בתקווה לבנות גשרים וקירות ימיים עמידים יותר.',
+          'שביתת נשק לספורט':'התחרויות כללו ריצה, היאבקות, אגרוף, מרוצי מרכבות וחמישה מקצועות משולבים. ערים שלמות חגגו את הזוכים, ולעיתים העניקו להם ארוחות חינם לכל ימי חייהם.',
+          'המסע של הנייר':'הנייר הראשון הופק מסיבי צמחים, קליפות עצים, סמרטוטים ורשתות ישנות. כשהתבססה תעשייתו באירופה, ירד מחיר הכתיבה, וספרים ומכתבים נעשו שכיחים בהרבה.',
+          'דרך המשי':'לצד המשי עברו בדרכים תבלינים, זכוכית, נייר וסוסים. עם הסחורות נדדו גם רעיונות, טכנולוגיות ומחלות, ולכן השפעתה על ההיסטוריה עצומה.',
+          'התעלה בין הימים':'את התעלה כרו פועלים רבים במשך כעשר שנים, בתנאים קשים. מאז הורחבה והועמקה פעמים אחדות, וכיום עוברות בה אוניות מכולות ענקיות בשיירות מתוכננות.',
+          'המנוע שהזיז עולם':'החידוש המרכזי של ואט היה מעבה נפרד: הקיטור התקרר בתא אחר, והצילינדר נשאר חם. כך נחסך הרבה פחם, והמנוע הפך כדאי לבתי חרושת, ולא רק לשאיבת מים ממכרות.',
+          'גבוה יותר מאוורסט':'ההר הוא הר געש, שנבנה משכבות לבה שהתקררו זו על גבי זו. פסגתו הגבוהה, היבשה והצלולה הפכה לאחד האתרים הטובים בעולם לתצפית בכוכבים.',
+          'המקום היבש':'זרם ים קר לאורך החוף ורכסי הרים ממזרח חוסמים את הלחות. ועדיין, בשנים גשומות במיוחד נובטים זרעים רדומים, והמדבר מתכסה לפתע בפרחים.',
+          'עיר על מים':'כלונסאות העץ נשמרו היטב, משום שבבוץ שמתחת למים כמעט אין חמצן. האתגר הגדול של העיר כיום הוא הגאות, ולשם כך נבנו שערים ניידים בפתחי הלגונה.',
+          'ארץ מתחת לים':'את האדמות שיובשו מהמים מכנים פולדרים. לאחר שיטפון קשה ב־1953 הקימו ההולנדים מערך אדיר של סכרים ושערים, מהמתוחכמים בעולם.',
+          'מדינה בלי נהרות':'מתחת לחולות יש מאגרי מים קדומים, אך הם מתמלאים לאט מאוד. לכן משקיעה הממלכה בהתפלה, בהשקיה חסכנית ובמיחזור.',
+          'ארץ האש והקרח':'קרחונים מכסים כעשירית משטח האי, ומתחת לחלקם שוכנים הרי געש. כשאחד מהם מתפרץ, הקרח הנמס יוצר שיטפונות עזים ועמודי אפר גבוהים.',
+          'זכוכית שלא מתנפצת':'בשמשה של רכב נלכדת שכבת פלסטיק בין שתי שכבות זכוכית. בפגיעה נוצרים סדקים, אך השברים נשארים צמודים, והנוסעים מוגנים טוב יותר.',
+          'חום במקרה':'גלי המיקרו גורמים למולקולות המים לנוע שוב ושוב, והתנועה הופכת לחום. דופנות המתכת ורשת הדלת מחזירות את הגלים פנימה, ולכן הם אינם יוצאים מהתנור.',
+          'חוט של אור':'הסוד נקרא החזרה גמורה: אור שפוגע בדופן הסיב בזווית שטוחה אינו יוצא ממנו. כבלים כאלה מונחים על קרקעית האוקיינוסים, ומעבירים כמויות אדירות של מידע בין יבשות.',
+          'מחשב בגודל חדר':'המחשב נבנה לחישוב טבלאות ירי, וצרך חשמל רב. נשים וגברים תכנתו אותו בחיבור כבלים ובכיוון מתגים, ותקלות בשפופרות היו עניין שבשגרה.',
+          'קריאה באצבעות':'ברייל התעוור בילדותו, ושאב השראה משיטת נקודות צבאית שנועדה לקריאה בחושך. הוא פישט אותה כך שכל תו נקלט בנגיעה אחת של קצה האצבע.',
+          'הטיסה הראשונה':'האחים בנו מנהרת רוח קטנה ובדקו בה צורות כנף רבות. תרומתם הגדולה הייתה שליטה: היכולת להטות, להרים ולפנות את המטוס בביטחון.',
+          'יהלום ועיפרון':'ביהלום כל אטום פחמן קשור בחוזקה לארבעה שכנים, במבנה תלת־ממדי. בגרפיט האטומים מסודרים בשכבות שמחליקות זו על זו, ולכן העיפרון משאיר סימן.',
+          'צבעי השמיים':'התופעה נקראת פיזור ריילי: ככל שאורך הגל קצר יותר, הפיזור חזק בהרבה. עננים נראים לבנים, משום שטיפותיהם גדולות ומפזרות את כל הצבעים במידה דומה.',
+          'רותח בקור':'רתיחה מתרחשת כשלחץ האדים של הנוזל משתווה ללחץ שסביבו. לכן בהרים מתארך הבישול, ואילו בסיר לחץ, שבו הטמפרטורה עולה, הוא מתקצר מאוד.',
+          'חלל בתוך הכול':'אם נגדיל אטום לגודל אצטדיון, הגרעין יהיה קטן כגרגר במרכזו. ובכל זאת איננו עוברים דרך קירות, בזכות כוחות חש
